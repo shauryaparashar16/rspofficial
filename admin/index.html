@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>एडमिन पैनल | राष्ट्रीय सवर्ण परिषद्</title>
+<meta name="description" content="एडमिन पैनल">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13213F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="राष्ट्रीय सवर्ण परिषद्">
+<meta property="og:title" content="एडमिन पैनल | राष्ट्रीय सवर्ण परिषद्">
+<meta property="og:description" content="एडमिन पैनल">
+<meta property="og:url" content="https://rspbharat.org/admin/">
+<meta property="og:image" content="https://rspbharat.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:locale" content="hi_IN">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firebase.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.emailjs.com https://blogger.googleusercontent.com https:; frame-src https://rspbharat.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=e243b229de">
+<script src="/assets/js/boot.js?v=e243b229de"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js" integrity="sha384-DOUwTXbuiiQxlONuue5N42674XXDfjIJ/LTPtJMZ2ZV1Ir4NRQ3OnM/yM505YQAc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.5.2/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएं</a>
+</div>
+
+
+<!-- UTILITY BAR -->
+<div class="utility">
+  <div class="wrap">
+    <div class="utility-left">
+      <a href="tel:+919193855021">हेल्पलाइन: +91 91938 55021</a>
+      <a href="mailto:rashtriyasawarnparishad@gmail.com" class="hide-sm">rashtriyasawarnparishad@gmail.com</a>
+    </div>
+    <div class="utility-right">
+      <span class="hide-sm">Rashtriya Savarn Parishad</span>
+      <a onclick="openVerify()">सदस्य सत्यापन</a>
+      <a onclick="openModal('writerLoginModal')" class="hide-sm">लेखक लॉगिन</a>
+      <span id="navLogin"><a onclick="openModal('loginModal')">सदस्य लॉगिन</a></span>
+      <span id="navLogout" class="hidden"><a onclick="logout()">लॉगआउट</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" aria-label="मुख्य">
+  <div class="wrap">
+    <a class="nb-brand" href="/" aria-label="होम">
+      <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijA3HIw_k_PGmljApmz14wzoQDufET8tGDqHueIitTpcHDMNzqolS8v84m1f57Pcglo9dnz_AIqDalDGvsdGtip1ltcUEWgVIkEFyRrCXfISB8mMjQIC4PkwgRlkZzV4-lXgRP4Pl2r3tSVfdWmC_K7sLWj0fz6lsIWv5Y0eY_VXLLtl8yfMVWtGwe4R0=s151" alt="RSP" class="nb-logo-img" onerror="this.style.display='none'">
+      <div class="nb-title">राष्ट्रीय सवर्ण परिषद्<span>गरीब आधारित आरक्षण के समर्थक · स्थापना 2017</span></div>
+    </a>
+    <ul class="nb-nav">
+      <li><a href="/about/" data-page="vision">परिचय</a></li>
+      <li><a href="/campaigns/" data-page="campaigns">मांगें व अभियान</a></li>
+      <li><a href="/news/" data-page="news">समाचार</a></li>
+      <li><a href="/contact/" data-page="contact">संपर्क</a></li>
+    </ul>
+    <div class="nb-actions">
+      <span id="navRegister"><a class="btn btn-primary nb-cta" onclick="openModal('registerModal')">सदस्य बनें</a></span>
+      <span id="navUser" class="hidden">
+        <span class="nb-user" onclick="showPage('dashboard')" title="मेरा पैनल">
+          <span class="user-avatar" id="navAvatar">U</span>
+          <span id="navName"></span>
+        </span>
+      </span>
+      <span id="navDashboard" class="hidden"></span>
+      <span id="navAdmin" class="hidden"><a href="/admin/" class="btn btn-ghost nb-cta">एडमिन</a></span>
+      <a href="/donate/" class="btn btn-navy nb-cta nb-donate">दान करें</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="पूरा मेन्यू खोलें" aria-controls="mobileMenu"><span class="hb-lines"><span></span><span></span><span></span></span><span class="hb-label">मेन्यू</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- FULL MENU -->
+<div class="mega" id="mobileMenu" role="dialog" aria-label="पूरा मेन्यू">
+  <div class="wrap mega-inner">
+    <div class="mega-cols">
+      <div class="mega-col">
+        <h3>संगठन</h3>
+        <a href="/">होम</a>
+        <a href="/about/">परिचय</a>
+        <a href="/about/#founder">संस्थापक एवं राष्ट्रीय अध्यक्ष</a>
+        <a href="/about/#vision">हमारा दृष्टिकोण</a>
+        <a href="/leadership/">नेतृत्व</a>
+      </div>
+      <div class="mega-col">
+        <h3>मुद्दे व अभियान</h3>
+        <a href="/campaigns/#demands">मांग-पत्र</a>
+        <a href="/campaigns/#timeline">प्रमुख अभियान</a>
+        <a href="/#press">मीडिया में परिषद्</a>
+        <a href="/news/">समाचार</a>
+        <a href="/#gallery">फ़ोटो गैलरी</a>
+      </div>
+      <div class="mega-col">
+        <h3>सदस्यता</h3>
+        <div id="mNavRegister"><a onclick="openModal('registerModal');closeMenu()">सदस्य बनें — निःशुल्क</a></div>
+        <div id="mNavLogin"><a onclick="openModal('loginModal');closeMenu()">सदस्य लॉगिन</a></div>
+        <div id="mNavDashboard" class="hidden"><a href="/member/">मेरा पैनल व पहचान पत्र</a></div>
+        <div id="mNavAdmin" class="hidden"><a href="/admin/">एडमिन पैनल</a></div>
+        <div id="mNavWriter" class="hidden"><a href="/writer/">लेख लिखें</a></div>
+        <a onclick="openVerify();closeMenu()">पहचान पत्र सत्यापन</a>
+        <a href="/about/#join">कैसे जुड़ें</a>
+        <div id="mNavLogout" class="hidden"><a onclick="logout();closeMenu()">लॉगआउट</a></div>
+      </div>
+      <div class="mega-col">
+        <h3>सहयोग व जानकारी</h3>
+        <a href="/donate/">दान करें</a>
+        <a href="/contact/">संपर्क</a>
+        <a href="/about/#faq">सामान्य प्रश्न</a>
+        <a href="/privacy/">गोपनीयता नीति</a>
+        <a href="/terms/">नियम एवं शर्तें</a>
+      </div>
+    </div>
+    <div class="mega-foot">
+      <a href="tel:+919193855021">हेल्पलाइन +91 91938 55021</a>
+      <a href="https://wa.me/919193855021" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:rashtriyasawarnparishad@gmail.com">rashtriyasawarnparishad@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastIcon">✓</span><span id="toastMsg"></span></div>
+
+<main id="main">
+
+<div class="page active" id="page-admin">
+
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div style="padding:1rem 1.5rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:.5rem;"><div style="color:var(--saffron);font-weight:700;font-size:.85rem;">ADMIN PANEL</div><div style="color:rgba(255,255,255,.45);font-size:.75rem;margin-top:.2rem;">RSP Bharat</div></div>
+      <div class="admin-sidebar-item active" onclick="switchAdminTab('overview',this)"><span>📊</span> Overview</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('members',this)"><span>👥</span> All Members</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('posts',this)"><span>📰</span> Manage Posts</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('referraltree',this)"><span>🌳</span> Referral Tree</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('addmember',this)"><span>➕</span> Add Member</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('polls',this)"><span>📊</span> Polls</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('idcard',this)"><span>🪪</span> ID Cards</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('slider',this)"><span>🖼️</span> Slider Images</div>
+      <div class="admin-sidebar-item" onclick="switchAdminTab('settings',this)"><span>⚙️</span> Settings</div>
+    </div>
+    <div class="admin-main">
+      <div class="admin-section active" id="admin-overview">
+        <div id="adminDiag" class="hidden" style="background:#FFF4E5;border:1px solid #F5B971;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:.95rem;color:#5a3a00"></div>
+        <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem;">
+          🔒 <strong>Security migration:</strong> run once after publishing the new Firestore rules.
+          <button class="btn btn-sm btn-primary" style="margin-left:.5rem;" onclick="runSecurityMigration()">Run migration</button>
+        </div>
+        <h2>Dashboard Overview</h2>
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-val" id="adminTotalMembers">0</div><div class="admin-stat-label">Total Members</div></div>
+          <div class="admin-stat" style="border-color:var(--green);"><div class="admin-stat-val" id="adminActiveToday">0</div><div class="admin-stat-label">Active Referrers</div></div>
+          <div class="admin-stat" style="border-color:var(--gold);"><div class="admin-stat-val" id="adminThisMonth">0</div><div class="admin-stat-label">Joined This Month</div></div>
+          <div class="admin-stat" style="border-color:#1d3461;"><div class="admin-stat-val" id="adminStates">0</div><div class="admin-stat-label">States</div></div>
+        </div>
+        <div class="dash-panel"><h3>📋 Recent Members</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Phone</th><th>State</th><th>Referred By</th><th>Joined</th></tr></thead><tbody id="adminRecentTable"></tbody></table></div></div>
+        <div class="dash-panel"><h3>🏆 Top Referrers</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>ID</th><th>Direct</th><th>Network</th></tr></thead><tbody id="adminTopReferrers"></tbody></table></div></div>
+      </div>
+      <div class="admin-section" id="admin-members">
+        <h2>All Members</h2>
+        <div class="search-bar"><input type="text" id="memberSearch" placeholder="Search name, phone, state, ID..." oninput="filterMembers()"><button class="btn btn-primary btn-sm" onclick="exportCSV()">📥 Export CSV</button></div>
+        <div class="dash-panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>ID</th><th>Phone</th><th>State</th><th>City</th><th>Referred By</th><th>Referrals</th><th>Role</th><th>Actions</th></tr></thead><tbody id="adminMembersTable"></tbody></table></div></div>
+      </div>
+      <div class="admin-section" id="admin-posts">
+        <h2>Manage All Posts</h2>
+        <div class="dash-panel"><div class="table-wrap"><table><thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead><tbody id="adminPostsTable"></tbody></table></div></div>
+      </div>
+      <div class="admin-section" id="admin-referraltree">
+        <h2>Referral Tree</h2>
+        <div class="search-bar"><input type="text" id="treeSearch" placeholder="Enter member name or ID..."><button class="btn btn-primary btn-sm" onclick="buildTree()">View Tree</button></div>
+        <div class="dash-panel"><p style="color:var(--gray);text-align:center;padding:2rem;">Search to view a member's referral tree.</p><div id="treeOutput"></div></div>
+      </div>
+      <div class="admin-section" id="admin-addmember">
+        <h2>Add New Member</h2>
+        <div class="dash-panel" style="max-width:600px;">
+          <div class="form-row"><div class="form-group"><label>First Name *</label><input type="text" id="af_fname"></div><div class="form-group"><label>Last Name *</label><input type="text" id="af_lname"></div></div>
+          <div class="form-row"><div class="form-group"><label>Phone *</label><input type="tel" id="af_phone"></div><div class="form-group"><label>Email *</label><input type="email" id="af_email"></div></div>
+          <div class="form-row"><div class="form-group"><label>State *</label><input type="text" id="af_state"></div><div class="form-group"><label>City</label><input type="text" id="af_city"></div></div>
+          <div class="form-row"><div class="form-group"><label>Referred By (ID)</label><input type="text" id="af_ref" placeholder="RSP-XXXX"></div><div class="form-group"><label>Role</label><select id="af_role"><option value="member">Member</option><option value="pracharak">Pracharak</option><option value="leader">District Leader</option><option value="writer">Writer</option><option value="admin">Admin</option></select></div></div>
+          <div class="form-row"><div class="form-group"><label>Password *</label><input type="password" id="af_pass"></div><div class="form-group"><label>Confirm</label><input type="password" id="af_pass2"></div></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adminAddMember()">➕ Add Member</button>
+        </div>
+      </div>
+      <div class="admin-section" id="admin-polls">
+        <h2>📊 Poll Manager</h2>
+
+        <!-- Create Poll -->
+        <div class="dash-panel" style="margin-bottom:1.5rem;">
+          <h3>➕ Create New Poll</h3>
+          <div class="form-group">
+            <label>Poll Question *</label>
+            <input type="text" id="pollQuestion" placeholder="e.g. क्या जातीय आरक्षण समाप्त होना चाहिए?">
+          </div>
+          <div class="form-group">
+            <label>Poll Options *</label>
+            <div id="pollOptList"></div>
+            <div class="poll-add-opt">
+              <input type="text" id="pollOptInput" placeholder="Option text लिखें..." onkeydown="if(event.key==='Enter'){addPollOpt();}">
+              <button class="btn btn-sm btn-navy" onclick="addPollOpt()">+ Add</button>
+            </div>
+            <p style="font-size:.78rem;color:var(--gray);">At least 2 options required. Press Enter or click Add.</p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Collect Fields</label>
+              <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem;" id="pollFieldToggles">
+                <label style="display:flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="pf_name" checked> Name</label>
+                <label style="display:flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="pf_phone" checked> Phone</label>
+                <label style="display:flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="pf_email" checked> Email</label>
+                <label style="display:flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="pf_state" checked> State</label>
+                <label style="display:flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer;"><input type="checkbox" id="pf_district" checked> District</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="pollStatusSelect">
+                <option value="active">Active (accepting votes)</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:.75rem;">
+            <button class="btn btn-primary" onclick="createPoll()">🚀 Create Poll</button>
+            <button class="btn btn-sm btn-navy" onclick="clearPollForm()">Clear</button>
+          </div>
+        </div>
+
+        <!-- Poll List -->
+        <div class="dash-panel">
+          <h3>📋 All Polls <span id="pollCountBadge" class="badge badge-active">0</span></h3>
+          <div id="adminPollList"><p style="color:var(--gray);text-align:center;padding:2rem;">Loading polls...</p></div>
+        </div>
+
+        <!-- Poll Results Modal placeholder (shown inline) -->
+        <div class="dash-panel" id="pollResultsPanel" style="display:none;">
+          <h3 id="pollResultsTitle">Poll Results</h3>
+          <div id="pollResultsContent"></div>
+        </div>
+      </div>
+
+      <div class="admin-section" id="admin-idcard">
+        <h2>🪪 Member ID Cards</h2>
+
+        <div class="dash-panel" style="margin-bottom:1.5rem;">
+          <h3>Search Member</h3>
+          <div class="search-bar">
+            <input type="text" id="idcard_search" placeholder="Search by name, Member ID, or phone..." oninput="filterIdCardMembers()">
+          </div>
+          <div id="idcard_member_list" style="margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;"></div>
+        </div>
+        <!-- ID Card Preview & Download -->
+        <div class="dash-panel idcard-studio" id="idcard_preview_panel" style="display:none;">
+          <h3 id="idcard_preview_name">पहचान पत्र</h3>
+          <div class="card-stage">
+            <div class="card-face"><canvas id="idCardCanvas" width="1080" height="1712"></canvas><small>आगे</small></div>
+            <div class="card-face"><canvas id="idCardBackCanvas" width="1080" height="1712"></canvas><small>पीछे</small></div>
+          </div>
+          <div class="photo-pick">
+            <div class="thumb" id="adminPhotoThumb">फ़ोटो</div>
+            <p>सदस्य की पासपोर्ट फ़ोटो चुनें (JPG/PNG)। फ़ोटो कहीं सेव नहीं होती।</p>
+            <input type="file" id="idcard_photo_file" accept="image/*" class="hidden" onchange="applyPhotoFile(this)">
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('idcard_photo_file').click()">फ़ोटो चुनें</button>
+          </div>
+          <div class="form-group" style="margin-bottom:1.2rem">
+            <label for="adminAddressInput">कार्ड पर पता (वैकल्पिक)</label>
+            <input type="text" id="adminAddressInput" maxlength="140" placeholder="खाली छोड़ने पर शहर और राज्य दिखेगा" oninput="adminAddressChanged()">
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="downloadIdCard('both')">दोनों तरफ़ डाउनलोड करें</button>
+            <button class="btn btn-ghost btn-sm" onclick="downloadIdCard('front')">केवल आगे</button>
+            <button class="btn btn-ghost btn-sm" onclick="downloadIdCard('back')">केवल पीछे</button>
+            <button class="btn btn-ghost btn-sm" onclick="printIdCard()">प्रिंट / PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section" id="admin-slider">
+        <h2>🖼️ Home Page Slider Manager</h2>
+        <div class="dash-panel" style="margin-bottom:1.5rem;">
+          <h3>➕ Add New Slide</h3>
+          <p style="font-size:.85rem;color:var(--gray);margin-bottom:1.2rem;font-family:'Mukta',sans-serif;">Image URL डालें और slide की जानकारी भरें। Image Blogger, Google Drive या किसी भी direct image link से हो सकती है।</p>
+          <div class="form-row">
+            <div class="form-group" style="grid-column:span 2;"><label>Image URL *</label><input type="text" id="sl_imgurl" placeholder="https://... (direct image link)"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Tag (Badge Text)</label><input type="text" id="sl_tag" placeholder="🇮🇳 राष्ट्रीय आंदोलन"></div>
+            <div class="form-group"><label>Heading *</label><input type="text" id="sl_title" placeholder="Slide का मुख्य शीर्षक"></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea rows="2" id="sl_desc" placeholder="Slide विवरण लिखें..."></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Button Text</label><input type="text" id="sl_btn" placeholder="🤝 सदस्य बनें अभी"></div>
+            <div class="form-group"><label>Button Action</label><select id="sl_action"><option value="register">सदस्य बनें (Register)</option><option value="vision">दृष्टिकोण Page</option><option value="contact">संपर्क Page</option></select></div>
+          </div>
+          <button class="btn btn-primary" onclick="addSlide()">➕ Slide जोड़ें</button>
+        </div>
+
+        <div class="dash-panel">
+          <h3>📋 Current Slides <span id="slideCountBadge" class="badge badge-active">0</span></h3>
+          <p style="font-size:.83rem;color:var(--gray);margin-bottom:1rem;font-family:'Mukta',sans-serif;">⬆️⬇️ Drag to reorder • 🗑️ Delete to remove slide</p>
+
+          <!-- Permission error alert — hidden by default -->
+          <div id="sliderPermissionAlert" style="display:none;background:#fff3cd;border:1.5px solid #ffc107;border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;">
+            <div style="font-family:'Mukta',sans-serif;font-weight:800;color:#856404;font-size:.95rem;margin-bottom:.6rem;">⚠️ Firebase Permission Error — यह करें:</div>
+            <ol style="font-family:'Mukta',sans-serif;font-size:.84rem;color:#533f03;padding-left:1.3rem;line-height:2;">
+              <li><a href="https://console.firebase.google.com/project/rspbharat/firestore/rules" target="_blank" rel="noopener" style="color:#FF6B00;font-weight:700;">यहाँ click करें → Firebase Firestore Rules</a></li>
+              <li>नीचे दिया rules code <strong>Copy</strong> करें और वहाँ <strong>Paste</strong> करें</li>
+              <li><strong>Publish</strong> button दबाएं — फिर वापस आकर Save करें</li>
+            </ol>
+            <div style="background:#1e1e1e;color:#d4d4d4;border-radius:8px;padding:.9rem 1rem;font-family:monospace;font-size:.78rem;line-height:1.75;margin-top:.75rem;position:relative;">
+              <button onclick="copySliderRules()" style="position:absolute;top:.5rem;right:.5rem;background:var(--saffron);color:#fff;border:none;padding:.25rem .7rem;border-radius:5px;cursor:pointer;font-size:.75rem;">Copy</button>
+              <pre id="sliderRulesCode" style="margin:0;white-space:pre-wrap;">Ask the site administrator. Security rules are managed privately (firestore.rules).</pre>
+            </div>
+          </div>
+
+          <div id="adminSlideList" style="display:flex;flex-direction:column;gap:.85rem;"></div>
+          <div style="margin-top:1.2rem;padding-top:1rem;border-top:2px solid var(--light-gray);display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="saveSlides()">💾 Changes Save करें</button>
+            <span style="font-size:.8rem;color:var(--gray);font-family:'Mukta',sans-serif;" id="slideSaveMsg"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section" id="admin-settings">
+        <h2>Settings</h2>
+        <div class="dash-panel" style="max-width:500px;">
+          <h3 style="border:none;padding:0;margin-bottom:1rem;">Admin Account</h3>
+          <div class="form-group"><label>Admin Name</label><input type="text" id="set_name" value="Admin"></div>
+          <div class="form-group"><label>Change Password</label><input type="password" id="set_pass" placeholder="New password"></div>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+
+
+<!-- ══ FOOTER (all pages) ══ -->
+<footer class="site-footer">
+  <div class="thread"></div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijA3HIw_k_PGmljApmz14wzoQDufET8tGDqHueIitTpcHDMNzqolS8v84m1f57Pcglo9dnz_AIqDalDGvsdGtip1ltcUEWgVIkEFyRrCXfISB8mMjQIC4PkwgRlkZzV4-lXgRP4Pl2r3tSVfdWmC_K7sLWj0fz6lsIWv5Y0eY_VXLLtl8yfMVWtGwe4R0=s151" alt="" onerror="this.style.display='none'">
+        <div><div class="n">राष्ट्रीय सवर्ण परिषद्</div><div class="e">Rashtriya Savarn Parishad · स्थापना 2017</div></div>
+      </div>
+      <p>गरीब आधारित आरक्षण के समर्थक एवं जातीय आरक्षण व जातीय कानूनों के विरुद्ध राष्ट्रीय संगठन।</p>
+    </div>
+    <div>
+      <div class="footer-col-title">संगठन</div>
+      <div class="footer-links">
+        <a href="/about/">परिचय</a>
+        <a href="/campaigns/">मांगें व अभियान</a>
+        <a href="/ugc-andolan/">UGC रोलबैक आंदोलन</a>
+        <a href="/leadership/">नेतृत्व</a>
+        <a href="/news/">समाचार</a>
+        <a href="/donate/">दान करें</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">सदस्यता</div>
+      <div class="footer-links">
+        <a onclick="openModal('registerModal')">सदस्य बनें</a>
+        <a onclick="openModal('loginModal')">सदस्य लॉगिन</a>
+        <a onclick="openVerify()">सदस्य सत्यापन</a>
+        <a onclick="openModal('writerLoginModal')">लेखक लॉगिन</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">संपर्क</div>
+      <div class="footer-links">
+        <span>हाथरस, उत्तर प्रदेश — 204101</span>
+        <a href="tel:+919193855021">+91 91938 55021</a>
+        <a href="mailto:rashtriyasawarnparishad@gmail.com" style="word-break:break-all">rashtriyasawarnparishad@gmail.com</a>
+        <a href="https://wa.me/919193855021" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/TeamPankajDhavraiyya" target="_blank" rel="noopener">Facebook: पं॰ पंकज धवरैय्या</a>
+        <a href="https://x.com/ChiefRspDhavrai" target="_blank" rel="noopener">X: @ChiefRspDhavrai</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 राष्ट्रीय सवर्ण परिषद्। सर्वाधिकार सुरक्षित।</span>
+    <span class="legal-links"><a href="/privacy/">गोपनीयता नीति</a><a href="/terms/">नियम एवं शर्तें</a><a href="/refund-policy/">दान व रिफ़ंड नीति</a><a href="/disclaimer/">अस्वीकरण</a></span>
+    <span>वेबसाइट निर्माण एवं सुरक्षा: <a href="https://nexorynsecurity.in" target="_blank" rel="noopener" style="color:#E9C873;font-weight:700">Nexoryn Security</a></span>
+  </div>
+</footer>
+
+
+<a class="fab-wa" href="https://wa.me/919193855021" target="_blank" rel="noopener" aria-label="WhatsApp हेल्पलाइन"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-.99.24-3.33-.69-2.81-1.11-4.6-3.98-4.74-4.17-.14-.18-1.13-1.5-1.13-2.87 0-1.37.72-2.04.97-2.32.25-.28.55-.35.74-.35.18 0 .37 0 .53.01.17.01.4-.06.62.48.25.6.83 2.06.9 2.21.07.14.12.31.02.5-.09.18-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.92 1.07.95 1.97 1.24 2.25 1.38.28.14.44.12.6-.07.16-.18.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.76 1.87.9.28.14.46.21.53.32.07.12.07.67-.18 1.36z"/></svg><span>WhatsApp हेल्पलाइन</span></a>
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="ऊपर जाएं">&#8593;</button>
+<!-- VERIFY MODAL -->
+<div class="modal-overlay" id="verifyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('verifyModal')" aria-label="बंद करें">✕</button>
+    <h2>सदस्य सत्यापन</h2>
+    <p class="sub">पहचान पत्र के पीछे का QR कोड फ़ोन कैमरे से स्कैन करें, या उसका लिंक यहाँ डालें।</p>
+    <div class="form-group"><label for="verifyInput">सत्यापन लिंक / कोड</label><input type="text" id="verifyInput" placeholder="https://…/?verify=…"></div>
+    <button class="btn btn-primary btn-block" onclick="verifyFromInput()">जाँच करें</button>
+    <div id="verifyResult"></div>
+  </div>
+</div>
+
+<!-- ══ MODALS ══ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')" aria-label="बंद करें">✕</button>
+    <h2>सदस्य लॉगिन</h2><p class="sub">अपने पैनल और पहचान पत्र तक पहुँचने के लिए लॉगिन करें।</p>
+    <div class="form-group"><label for="login_id">मोबाइल नंबर, सदस्य संख्या या ईमेल</label><input type="text" id="login_id" placeholder="98XXXXXXXX या RSP-1001" autocomplete="username"></div>
+    <div class="form-group"><label for="login_pass">पासवर्ड</label><input type="password" id="login_pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">लॉगिन करें</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.95rem;color:var(--muted)">अभी सदस्य नहीं हैं? <a style="color:var(--bhagwa-deep);font-weight:700;cursor:pointer" onclick="closeModal('loginModal');openModal('registerModal')">निःशुल्क पंजीकरण करें</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('registerModal')" aria-label="बंद करें">✕</button>
+    <h2>सदस्य बनें</h2><p class="sub">पंजीकरण निःशुल्क है। पूरा होते ही आपको सदस्य संख्या और डिजिटल पहचान पत्र मिलेगा।</p>
+    <div id="refBanner" class="join-ref-note hidden">आप <strong id="refBannerName"></strong> की रेफ़रल लिंक से जुड़ रहे हैं।</div>
+    <div class="form-row">
+      <div class="form-group"><label for="reg_fname">पहला नाम *</label><input type="text" id="reg_fname" autocomplete="given-name" maxlength="50"></div>
+      <div class="form-group"><label for="reg_lname">उपनाम *</label><input type="text" id="reg_lname" autocomplete="family-name" maxlength="50"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="reg_phone">मोबाइल नंबर *</label><input type="tel" id="reg_phone" maxlength="10" inputmode="numeric" autocomplete="tel-national" placeholder="10 अंक"></div>
+      <div class="form-group"><label for="reg_email">ईमेल *</label><input type="email" id="reg_email" autocomplete="email"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="reg_state">राज्य *</label>
+        <select id="reg_state"><option value="">राज्य चुनें</option>
+          <option>उत्तर प्रदेश</option><option>बिहार</option><option>मध्य प्रदेश</option><option>राजस्थान</option><option>दिल्ली</option><option>हरियाणा</option><option>उत्तराखंड</option><option>झारखंड</option><option>छत्तीसगढ़</option><option>महाराष्ट्र</option><option>गुजरात</option><option>पंजाब</option><option>हिमाचल प्रदेश</option><option>जम्मू और कश्मीर</option><option>पश्चिम बंगाल</option><option>ओडिशा</option><option>असम</option><option>कर्नाटक</option><option>तमिलनाडु</option><option>केरल</option><option>आंध्र प्रदेश</option><option>तेलंगाना</option><option>गोवा</option><option>त्रिपुरा</option><option>मणिपुर</option><option>मेघालय</option><option>मिज़ोरम</option><option>नागालैंड</option><option>अरुणाचल प्रदेश</option><option>सिक्किम</option><option>चंडीगढ़</option><option>लद्दाख</option><option>पुडुचेरी</option><option>अंडमान और निकोबार</option><option>दादरा नगर हवेली और दमन दीव</option><option>लक्षद्वीप</option>
+        </select></div>
+      <div class="form-group"><label for="reg_city">शहर / जिला</label><input type="text" id="reg_city" maxlength="60"></div>
+    </div>
+    <div style="display:none"><input type="text" id="reg_ref"></div>
+    <div class="form-row">
+      <div class="form-group"><label for="reg_pass">पासवर्ड * <span style="font-weight:400;color:var(--muted)">(कम से कम 8 अक्षर)</span></label><input type="password" id="reg_pass" autocomplete="new-password"></div>
+      <div class="form-group"><label for="reg_pass2">पासवर्ड दोबारा *</label><input type="password" id="reg_pass2" autocomplete="new-password"></div>
+    </div>
+    <label class="consent"><input type="checkbox" id="reg_consent"> <span>मैं 18 वर्ष या अधिक आयु का/की भारतीय नागरिक हूँ। मैंने <a href="/privacy/" target="_blank">गोपनीयता नीति</a> और <a href="/terms/" target="_blank">नियम एवं शर्तें</a> पढ़ ली हैं और अपनी जानकारी के उपयोग के लिए सहमति देता/देती हूँ।</span></label>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doRegister()">पंजीकरण करें</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.95rem;color:var(--muted)">पहले से सदस्य हैं? <a style="color:var(--bhagwa-deep);font-weight:700;cursor:pointer" onclick="closeModal('registerModal');openModal('loginModal')">लॉगिन करें</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="writerLoginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('writerLoginModal')" aria-label="बंद करें">✕</button>
+    <h2>लेखक लॉगिन</h2>
+    <p class="sub">केवल लेखक, प्रचारक, पदाधिकारी या एडमिन पोस्ट प्रकाशित कर सकते हैं। अनुमति के लिए एडमिन से संपर्क करें।</p>
+    <div class="form-group"><label for="wlogin_id">मोबाइल नंबर, सदस्य संख्या या ईमेल</label><input type="text" id="wlogin_id" autocomplete="username"></div>
+    <div class="form-group"><label for="wlogin_pass">पासवर्ड</label><input type="password" id="wlogin_pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doWriterLogin()"></div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doWriterLogin()">लेखक के रूप में लॉगिन करें</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="viewMemberModal">
+  <div class="modal"><button class="modal-close" onclick="closeModal('viewMemberModal')">✕</button><h2>Member Details</h2><div id="viewMemberContent"></div></div>
+</div>
+
+<!-- ARTICLE READ MODAL -->
+<div class="modal-overlay" id="articleModal" style="align-items:flex-start;overflow-y:auto;padding:0;">
+  <div style="background:#fff;width:100%;max-width:860px;margin:0 auto;min-height:100vh;position:relative;">
+    <button class="modal-close" style="position:fixed;top:1rem;right:1rem;z-index:9999;box-shadow:0 2px 12px rgba(0,0,0,.2);" onclick="closeModal('articleModal')">✕</button>
+    <img id="modalArtImg" src="" alt="" style="width:100%;max-height:420px;object-fit:cover;display:block;" onerror="this.style.display='none'">
+    <div style="padding:2.5rem 2rem 4rem;">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+        <span id="modalArtCat" style="background:var(--saffron);color:#fff;font-size:.72rem;font-weight:800;padding:.25rem .8rem;border-radius:50px;font-family:'Mukta',sans-serif;text-transform:uppercase;"></span>
+        <span id="modalArtDate" style="color:var(--gray);font-size:.82rem;"></span>
+        <span id="modalArtAuthor" style="color:var(--gray);font-size:.82rem;"></span>
+      </div>
+      <h2 id="modalArtTitle" style="font-family:'Mukta',sans-serif;font-size:1.9rem;font-weight:800;color:var(--navy);margin-bottom:1.2rem;line-height:1.3;"></h2>
+      <div id="modalArtBody" style="font-family:'Mukta',sans-serif;font-size:1.05rem;line-height:1.9;color:#333;"></div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #eee;text-align:center;">
+        <button class="btn btn-primary" onclick="closeModal('articleModal');openModal('registerModal')" style="font-family:'Mukta',sans-serif;">सदस्य बनें</button>
+        <button class="btn btn-sm btn-navy" onclick="closeModal('articleModal')" style="margin-left:.5rem;">सभी समाचार</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script type="module" src="/assets/js/app.js?v=e243b229de"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/news/ p=ugc-2026-02-start /news/sanatan-swabhiman-padyatra-roki-gayi/ 301!
+/news p=ugc-2026-02-start /news/sanatan-swabhiman-padyatra-roki-gayi/ 301!
+/news/ p=ugc-2026-02-support /news/sant-samaj-parshuram-sena-samarthan/ 301!
+/news p=ugc-2026-02-support /news/sant-samaj-parshuram-sena-samarthan/ 301!
+/news/ p=ugc-2026-03 /news/andolan-delhi-pahuncha-jantar-mantar/ 301!
+/news p=ugc-2026-03 /news/andolan-delhi-pahuncha-jantar-mantar/ 301!
+/news/ p=ugc-2026-11 /news/ugc-niyam-supreme-court-samiksha-samiti/ 301!
+/news p=ugc-2026-11 /news/ugc-niyam-supreme-court-samiksha-samiti/ 301!
+# Serve the RSP logo from our own domain (needed so ID cards can be downloaded)
+/assets/logo.png  https://blogger.googleusercontent.com/img/a/AVvXsEijA3HIw_k_PGmljApmz14wzoQDufET8tGDqHueIitTpcHDMNzqolS8v84m1f57Pcglo9dnz_AIqDalDGvsdGtip1ltcUEWgVIkEFyRrCXfISB8mMjQIC4PkwgRlkZzV4-lXgRP4Pl2r3tSVfdWmC_K7sLWj0fz6lsIWv5Y0eY_VXLLtl8yfMVWtGwe4R0=s400  200!
+
+# News archive: the original Blogger site, served on our own domain (no CORS, no extra script hosts)
+/blog-feed/*          https://rspbharatorg.blogspot.com/feeds/:splat   200!
+
+# Old Blogger post addresses → the same article on the new site
+/2026/05/cbi.html                                                      /news/?p=b-2026-05-cbi-html   301
+/2026/05/blog-post.html                                                /news/?p=b-2026-05-blog-post-html   301
+/2025/09/abp-rsp.html                                                  /news/?p=b-2025-09-abp-rsp-html   301
+/2025/07/rsp-itawa-administration-assured.html                         /news/?p=b-2025-07-rsp-itawa-administration-assured-html   301
+/2025/06/rsp-chief-pandit-pankaj-dhavraiyya-itawa-brahman-30-june.html /news/?p=b-2025-06-rsp-chief-pandit-pankaj-dhavraiyya-itawa-brahman-30-june-html   301
+/2025/06/pankaj-dhavraiyya-clear-message-to-akhilesh-yadav-ex-CMUP.html /news/?p=b-2025-06-pankaj-dhavraiyya-clear-message-to-akhilesh-yadav-ex-CMUP-html   301
+/2025/02/blog-post.html                                                /news/?p=b-2025-02-blog-post-html   301
+/2025/02/rsp.html                                                      /news/?p=b-2025-02-rsp-html   301
+/2025/01/rsp.html                                                      /news/?p=b-2025-01-rsp-html   301
+/2024/12/rjd-fir.html                                                  /news/?p=b-2024-12-rjd-fir-html   301
+/2024/11/rsp.html                                                      /news/?p=b-2024-11-rsp-html   301
+/2024/10/blog-post_23.html                                             /news/?p=b-2024-10-blog-post-23-html   301
+/2024/10/blog-post_18.html                                             /news/?p=b-2024-10-blog-post-18-html   301
+/2024/10/rsp-rsp-mathura.html                                          /news/?p=b-2024-10-rsp-rsp-mathura-html   301
+/2024/10/blog-post.html                                                /news/?p=b-2024-10-blog-post-html   301
+/2024/10/rsp-hathras.html                                              /news/?p=b-2024-10-rsp-hathras-html   301
+/2024/09/new.html                                                      /news/?p=b-2024-09-new-html   301
+
+# Old Blogger pages → new pages (301 = permanent, keeps Google rankings)
+/p/owner-photo.html   /about/#founder   301
+/p/vision.html        /about/           301
+/p/our-team.html      /leadership/      301
+/p/john.html          /leadership/      301
+/p/blog-page_24.html  /leadership/      301
+/p/video.html         /news/#videos     301
+/p/donation.html      /donate/          301
+/p/support-us.html    /donate/          301
+/p/blog-page.html     /about/#join      301
+/p/contact.html       /contact/         301
+/p/contact-us.html    /contact/         301
+/p/privacy-policy.html  /privacy/       301
+/p/terms-and-conditions.html  /terms/   301
+/p/refund-and-cancellation-policy.html  /refund-policy/  301
+/p/*                  /                 301
+/search/*             /news/            301
+/feeds/*              /news/            301
+/2015/*                /news/            301
+/2016/*                /news/            301
+/2017/*                /news/            301
+/2018/*                /news/            301
+/2019/*                /news/            301
+/2020/*                /news/            301
+/2021/*                /news/            301
+/2022/*                /news/            301
+/2023/*                /news/            301
+/2024/*                /news/            301
+/2025/*                /news/            301
+/2026/*                /news/            301

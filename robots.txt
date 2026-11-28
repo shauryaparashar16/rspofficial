@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /member/
+Disallow: /writer/
+
+Sitemap: https://rspbharat.org/sitemap.xml
